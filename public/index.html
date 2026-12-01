@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#10110f">
+    <meta name="description" content="Каталог игроков и команд Counter-Strike 2">
+    <title>CS2 Scout — игроки и команды</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="CS2 Scout — главная">
+          <span class="brand-mark">CS<span>2</span></span>
+          <span class="brand-name">SCOUT<span class="brand-dot">.</span></span>
+        </a>
+        <div class="topbar-right">
+          <span class="live-indicator"><i></i> CS2 DATABASE</span>
+          <button class="avatar-button" id="favorites-shortcut" aria-label="Показать избранное">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 20-1.45-1.32C5.4 14.06 2 10.97 2 7.2 2 4.12 4.42 1.7 7.5 1.7c1.74 0 3.41.81 4.5 2.09a6.05 6.05 0 0 1 4.5-2.09C19.58 1.7 22 4.12 22 7.2c0 3.77-3.4 6.86-8.55 11.49L12 20Z"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <main>
+        <section class="hero">
+          <div class="hero-copy">
+            <div class="eyebrow"><span class="eyebrow-line"></span> THE COMPETITIVE SCENE</div>
+            <h1>Знай свою<br><span>игру.</span></h1>
+            <p>Игроки, команды и роли — всё главное в мире CS2 в одном месте.</p>
+            <div class="hero-meta"><span class="meta-avatar">⌖</span> ТВОЙ ГИД ПО ПРО-СЦЕНЕ <b>·</b> CS2</div>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="orbit orbit-one"></div>
+            <div class="orbit orbit-two"></div>
+            <div class="crosshair">+</div>
+            <div class="hero-number">01</div>
+            <div class="hero-sticker">KNOW<br>THE<br>GAME</div>
+            <div class="hero-lines"></div>
+          </div>
+          <div class="hero-index"><span>01</span> / 03</div>
+        </section>
+
+        <section class="catalog-section" id="catalog">
+          <div class="section-heading">
+            <div>
+              <div class="eyebrow"><span class="eyebrow-line"></span> SCOUTING REPORT</div>
+              <h2>Выбери сторону<span class="brand-dot">.</span></h2>
+            </div>
+            <span class="section-count" id="result-count"></span>
+          </div>
+
+          <div class="catalog-controls">
+            <div class="tabs" role="tablist" aria-label="Каталог">
+              <button class="tab active" data-view="players" role="tab" aria-selected="true">Игроки <span>06</span></button>
+              <button class="tab" data-view="teams" role="tab" aria-selected="false">Команды <span>04</span></button>
+            </div>
+            <label class="search-box">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg>
+              <input id="search-input" type="search" placeholder="Поиск игрока или команды" autocomplete="off">
+              <span class="search-shortcut">⌕</span>
+            </label>
+          </div>
+
+          <div class="filter-row" id="filter-row" aria-label="Фильтр по роли">
+            <button class="filter-chip selected" data-filter="Все">Все игроки <span>06</span></button>
+            <button class="filter-chip" data-filter="AWP">AWP</button>
+            <button class="filter-chip" data-filter="Rifler">Rifler</button>
+            <button class="filter-chip" data-filter="IGL">IGL</button>
+            <button class="filter-chip" data-filter="Support">Support</button>
+          </div>
+
+          <div class="card-grid" id="card-grid"></div>
+          <div class="empty-state" id="empty-state" hidden>
+            <span>⌕</span>
+            <h3>Ничего не найдено</h3>
+            <p>Попробуй изменить запрос или фильтр.</p>
+          </div>
+        </section>
+
+        <section class="note-banner">
+          <span class="note-icon">i</span>
+          <p>Демо-каталог для знакомства с про-сценой. Составы и рейтинги могут меняться — проверяй актуальную информацию у организаторов турниров.</p>
+          <span class="note-tag">SCOUT TIP</span>
+        </section>
+      </main>
+
+      <footer>
+        <a class="brand footer-brand" href="#"><span class="brand-mark">CS<span>2</span></span><span class="brand-name">SCOUT<span class="brand-dot">.</span></span></a>
+        <span>MADE FOR THE GAME <b>·</b> НЕАФФИЛИРОВАННЫЙ ФАН-ПРОЕКТ</span>
+        <button id="share-button" class="share-button">Поделиться <span>↗</span></button>
+      </footer>
+    </div>
+
+    <dialog id="profile-dialog" class="profile-dialog">
+      <button class="dialog-close" id="dialog-close" aria-label="Закрыть">×</button>
+      <div id="profile-content"></div>
+    </dialog>
+  </body>
+</html>
